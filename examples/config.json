@@ -1,0 +1,19 @@
+{
+  "interval": 60,
+  "exchanges": ["binance", "okx", "coinbase"],
+  "symbols": ["BTCUSDT", "ETHUSDT"],
+  "cooldown_s": 900,
+  "candle_interval": "1h",
+  "rules": {
+    "BTCUSDT": [{"type": "threshold", "low": 90000, "high": 110000}],
+    "*": [
+      {"type": "rsi", "period": 14, "oversold": 30, "overbought": 70},
+      {"type": "ema_cross", "fast": 9, "slow": 21},
+      {"type": "pct_move", "pct": 3, "lookback": 5}
+    ]
+  },
+  "notifiers": [
+    {"type": "console"},
+    {"type": "file", "path": "alerts.jsonl"}
+  ]
+}
